@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测量自动计算器</title><style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:20px;background:#0d1117;color:#e6edf3}
+h1{font-size:24px}section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px;margin:16px 0}
+input,textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3}
+button{background:#238636;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}
+pre{white-space:pre-wrap;background:#0d1117;padding:12px;border-radius:8px}
+</style></head><body>
+<h1>测量自动计算器</h1><p>道桥检测内业工具：水准平差 · 坐标正反算 · 混凝土强度评定。纯前端，数据不上传。</p>
+<section><h2>水准平差</h2><input id="ls" placeholder="起点高程" value="100"><input id="le" placeholder="终点高程" value="101.2">
+<textarea id="lseg" rows="3">0.5,0.602
+0.5,0.604</textarea><small>每行：测段长km,高差m</small><br><button onclick="leveling()">计算</button><pre id="lout"></pre></section>
+<section><h2>坐标正算</h2><input id="cx" placeholder="X" value="1000"><input id="cy" placeholder="Y" value="2000"><input id="cd" placeholder="距离m" value="100"><input id="ca" placeholder="方位角°" value="45">
+<button onclick="coord()">计算</button><pre id="cout"></pre></section>
+<section><h2>混凝土强度评定</h2><input id="fk" placeholder="标准值MPa" value="30"><input id="fv" placeholder="各组强度，空格分隔" value="35.2 36.1 34.8 37 35.5">
+<button onclick="concrete()">评定</button><pre id="fout"></pre></section>
+<script>
+const $=id=>document.getElementById(id).value;
+function leveling(){let s=+$('ls'),e=+$('le'),segs=$('lseg').trim().split('\n').map(r=>r.split(',').map(Number));
+let L=segs.reduce((a,b)=>a+b[0],0),dh=segs.reduce((a,b)=>a+b[1],0),mis=s+dh-e,h=s,out=`闭合差 ${(mis*1000).toFixed(1)}mm 容许 ${(20*Math.sqrt(L)).toFixed(1)}mm ${Math.abs(mis*1000)<=20*Math.sqrt(L)?'合格':'超限'}\n`;
+segs.forEach((g,i)=>{h+=g[1]-mis*g[0]/L;out+=`段${i+1} 平差后高程 ${h.toFixed(4)}\n`});
+document.getElementById('lout').textContent=out}
+function coord(){let a=+$('ca')*Math.PI/180;document.getElementById('cout').textContent=`X=${(+$('cx')+ +$('cd')*Math.cos(a)).toFixed(4)} Y=${(+$('cy')+ +$('cd')*Math.sin(a)).toFixed(4)}`}
+function concrete(){let k=+$('fk'),v=$('fv').trim().split(/\s+/).map(Number),n=v.length,m=v.reduce((a,b)=>a+b)/n,mn=Math.min(...v),ok,out;
+if(n<10){ok=m>=1.15*k&&mn>=0.95*k;out=`非统计法 平均${m.toFixed(2)} 最小${mn} ${ok?'合格':'不合格'}`}
+else{let sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(n-1)),l=n<15?1.15:n<20?1.05:0.95;ok=m-l*sd>=0.9*k&&mn>=0.85*k;out=`统计法 平均${m.toFixed(2)} 标准差${sd.toFixed(2)} ${ok?'合格':'不合格'}`}
+document.getElementById('fout').textContent=out}
+</script></body></html>
