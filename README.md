@@ -1,16 +1,18 @@
-## Hi there 👋
+# 你好，我是 skating9397
 
-<!--
-**skating9397/skating9397** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+2027 届毕业生，道路与桥梁工程技术专业。检测占位，B2B 销售试验，指挥 AI 做工具和面板。
 
-Here are some ideas to get you started:
+## 做过的事
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **工程检测实习**（2026.08–2026.09）：协助路基路面、桥涵现场检测，操作水准仪、全站仪、RTK 采集数据；配合土工、混凝土室内试验（6–7 组），整理数据、协助检测报告编制与资料归档；用 CASS、Excel 做内业平差、统计与台账管理。
+- **汽车销售**：接待 120 余组客户、回访 200 余次、成交 8 台，16 名兼职销售中业绩第二。
+- **AI 工具与面板**：用 AI 搭建就业机会核查面板、机构研究观察面板、基金观察面板，流程是核实 → 定性 → 投递 → 跟进，企业先过企查查再进名单。
+- **CSGO 社区服反作弊**：SourceMod 1.12 服务端反作弊插件，自瞄突变、连跳等异常检测。
+
+## 工具
+
+CAD / CASS / Excel / RTK / 全站仪 / 水准仪
+
+## 方向
+
+先就业占位、考证积累，再慢慢往 B2B 技术销售和数字化方向走。话在事后，先做后讲，带数字。
